@@ -1,1 +1,3 @@
-Do not use em-dashes
+Do not use em-dashes.
+Respect the style of the previously written blog posts.
+

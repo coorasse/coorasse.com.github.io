@@ -1,52 +1,57 @@
 ---
 layout: post
-title: "We CanCanCan fix evwerything"
+title: "We CanCanCan fix everything"
 date: 2026-10-13
 categories: rails
-excerpt: "It took me a while, I know, but two new versions of CanCanCan are on their way: 3.7.0 is out already, and 4.0 is coming.
+excerpt: "It took me a while, I know, but two new versions of CanCanCan are here: 3.7.0 is out already, and 4.0 is coming.
 Here is what changes and why we have two of them."
 ---
 
-Hi all 👋, 
-this time there are two new versions of [CanCanCan](https://github.com/CanCanCommunity/cancancan): 3.7.0 is out, and 4.0 is coming soon.
+Hi all 👋,
+this time there are two new versions of [CanCanCan](https://github.com/CanCanCommunity/cancancan):
+3.7.0 is out, and 4.0 is coming soon.
 
 Please read the whole [CHANGELOG](https://github.com/CanCanCommunity/cancancan/blob/develop/CHANGELOG.md),
 because both versions contain changes in behaviour, and some of them are marked with a **WARNING**.
 
 ## Why two releases?
 
-The amount of work needed to tackle all open cancancan issues and Pull Requests increased drastically in the last years.
-I found myself overwhelmed and decided to not do much more than the bare minimum necessary to keep it going and support the latest Rails version.
+The amount of work needed to tackle all open CanCanCan issues and pull requests increased drastically in the last
+years. I found myself overwhelmed and decided not to do much more than the bare minimum necessary to keep it going and
+support the latest Rails version.
 
 In the last months I went through the long list of open issues and pull requests. Many of them were about the same
 problem: `can?` and `accessible_by` did not always agree. You could have a record for which `can?(:read, record)`
-returned `false`, but that was still returned by `Model.accessible_by(ability)`. 
+returned `false`, but that was still returned by `Model.accessible_by(ability)`.
 For an authorization library, this is the worst kind of bug.
-Fixing all of them required rewriting how we build the SQL conditions, and that's was a very long task.
+Fixing all of them required rewriting how we build the SQL conditions, and that was a very long task.
 
-Then [Bruno](https://x.com/br1costanzo) opened a couple of PRs tackling security issues and this pushed me into taking my time to release a new version.
+Then [Bruno](https://x.com/br1costanzo) opened a couple of PRs tackling security issues and this pushed me to find the
+time to release a new version.
 
 I started with the idea of just releasing a minor version, but some of the bugfixes and open PRs turned out to be really
 complicated, and not worth the risk of breaking a version that so many applications depend on.
 
 So I decided to split the work:
 
-* **3.7.0** contains the smaller improvements and the easy bugfixes. I expect most of the apps to not encounter any issue during the upgrade.
-* **4.0** contains everything else: the Arel rewrite, the bigger behaviour changes, performance improvements, and some more bugfixes and features that will probably cause breaking changes.
+* **3.7.0** contains the smaller improvements and the easy bugfixes. I expect most apps to upgrade without any issue.
+* **4.0** contains everything else: the Arel rewrite, the bigger behaviour changes, performance improvements, and some
+  more bugfixes and features that will probably cause breaking changes.
 
 ## Minimum requirements
 
-CanCanCan 3.7.0 does not change the requirements: is tested with Ruby 2.7+ and Active Record from 5.2 to 8.1. 
-This is also why many improvements have been made only on the 4.0 branch: keep support for Rails 5.2 makes no sense anymore. 
-Supporting such a wide range of versions has a cost, so if you run below Rails 8.0, cancancan 3.7 will be the last minor version I will release.
-
+CanCanCan 3.7.0 does not change the requirements: it is tested with Ruby 2.7+ and Active Record from 5.2 to 8.1.
+CanCanCan 4.0 requires Ruby 3.2+ and Rails 8.0+.
+This is also why many improvements have been made only on the 4.0 branch: keeping support for Rails 5.2 makes no sense
+anymore. Supporting such a wide range of versions has a cost, so if you run a Rails version below 8.0, CanCanCan 3.7 is
+the last minor version I will release.
 
 ## CanCanCan 3.7.0
 
 ### `can?` and `accessible_by` agree
 
 Most of the changes in this release are about consistency between `can?` and `accessible_by`.
-That's also why there might be some corner cases, where this new minor version could break your tests. But in a good way.
+That's also why there might be some corner cases where this new minor version could break your tests. But in a good way.
 
 A `cannot` rule on an association now excludes a record when any of its associated records matches:
 
@@ -155,7 +160,7 @@ This is useful when the input contains keys that are not attributes of the model
 * `permitted_attributes` no longer returns `:id`. It was documented this way, but a bug kept it in the array. If you
   need it, permit it explicitly.
 * A `cannot` rule with a scope and no `can` rule no longer returns the records of the scope. The documentation
-  suggested to define the "inverse" scope with `cannot`: define it with `can` instead.
+  suggested defining the "inverse" scope with `cannot`: define it with `can` instead.
 * `accessible_by` called on an association, like `group.posts.accessible_by(ability)`, keeps the conditions of the
   association when a rule is a scope. Before, it returned the posts of every group matched by the scope.
 * Aliasing an action to `:manage` (which granted every action) or to itself (which looped forever) now raises an error.
@@ -300,5 +305,5 @@ support. If you use CanCanCan, please consider [sponsoring the project](https://
 Enjoy!
 
 P.S.
-I published a [first page for Euruko 2027](https://2027.euruko.org/), which will happen in Modena, Italy. 
-Go and subscribe to receive an email when the tickets will be available.
+I published a [first page for Euruko 2027](https://2027.euruko.org/), which will happen in Modena, Italy.
+Go and subscribe to receive an email when the tickets are available.
