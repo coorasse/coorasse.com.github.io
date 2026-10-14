@@ -4,7 +4,7 @@ title: "We CanCanCan fix everything"
 date: 2026-10-13
 categories: rails
 excerpt: "It took me a while, I know, but two new versions of CanCanCan are here: 3.7.0 is out already, and 4.0 is coming.
-Here is what changes and why we have two of them."
+Here is what changes and why I have two of them."
 ---
 
 Hi all 👋,
@@ -24,7 +24,7 @@ In the last months I went through the long list of open issues and pull requests
 problem: `can?` and `accessible_by` did not always agree. You could have a record for which `can?(:read, record)`
 returned `false`, but that was still returned by `Model.accessible_by(ability)`.
 For an authorization library, this is the worst kind of bug.
-Fixing all of them required rewriting how we build the SQL conditions, and that was a very long task.
+Fixing all of them required rewriting how I build the SQL conditions, and that was a very long task.
 
 Then [Bruno](https://x.com/br1costanzo) opened a couple of PRs tackling security issues and this pushed me to find the
 time to release a new version.
@@ -66,7 +66,7 @@ Post.accessible_by(ability)      # 3.6: returned the post, 3.7: excludes it
 
 The `cannot` rules are now checked in a subquery, `NOT (posts.id IN (SELECT ...))`, instead of on each joined row. As a
 side effect, all the strategies now return the same records, and SQL Server and Oracle work too, since they do not
-support the `IS NOT TRUE` we used before.
+support the `IS NOT TRUE` I used before.
 
 Single Table Inheritance also got a bunch of fixes. For example:
 
