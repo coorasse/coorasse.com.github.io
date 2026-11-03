@@ -8,10 +8,10 @@ Here is what changes and why I have two of them."
 ---
 
 Hi all 👋,
-this time there are two new versions of [CanCanCan](https://github.com/CanCanCommunity/cancancan):
+this time there are two new versions of [CanCanCan](https://github.com/coorasse/cancancan):
 3.7.0 is out, and 4.0 is coming soon.
 
-Please read the whole [CHANGELOG](https://github.com/CanCanCommunity/cancancan/blob/develop/CHANGELOG.md),
+Please read the whole [CHANGELOG](https://github.com/coorasse/cancancan/blob/develop/CHANGELOG.md),
 because both versions contain changes in behaviour, and some of them are marked with a **WARNING**.
 
 ## Why two releases?
@@ -170,17 +170,17 @@ This is useful when the input contains keys that are not attributes of the model
 ## CanCanCan 4.0
 
 4.0 is not released yet, but the work is done on the
-[4.x branch](https://github.com/CanCanCommunity/cancancan/tree/4.x) and you can already try it:
+[4.x branch](https://github.com/coorasse/cancancan/tree/4.x) and you can already try it:
 
 ```ruby
-gem 'cancancan', github: 'CanCanCommunity/cancancan', branch: '4.x'
+gem 'cancancan', github: 'coorasse/cancancan', branch: '4.x'
 ```
 
 ### Active Record scopes can be combined with other rules
 
 This is the change I like the most. It has been one of the most requested features for years, and it is possible
 thanks to the Arel rewrite started by [@mamhoff](https://github.com/mamhoff) in
-[#717](https://github.com/CanCanCommunity/cancancan/pull/717):
+[#717](https://github.com/coorasse/cancancan/pull/717):
 
 ```ruby
 can :read, Article, published: true
@@ -211,7 +211,7 @@ scope prints a warning once. When you have reviewed your rules, you can disable 
 ### Faster `can?`
 
 `can?` is between 20% and 100% faster on CRuby, depending on the check. Thanks to
-[@tr4b4nt](https://github.com/tr4b4nt) for [#887](https://github.com/CanCanCommunity/cancancan/pull/887).
+[@tr4b4nt](https://github.com/tr4b4nt) for [#887](https://github.com/coorasse/cancancan/pull/887).
 
 Also, conditions on an association that is not loaded are now checked with one query, instead of loading all the
 associated records:
@@ -307,3 +307,7 @@ Enjoy!
 P.S.
 I published a [first page for Euruko 2027](https://2027.euruko.org/), which will happen in Modena, Italy.
 Go and subscribe to receive an email when the tickets are available.
+
+P.P.S.
+The CanCanCan repository moved from the CanCanCommunity organization to
+[coorasse/cancancan](https://github.com/coorasse/cancancan). The links in this post have been updated.
