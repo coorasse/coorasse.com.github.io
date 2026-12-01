@@ -1,0 +1,53 @@
+---
+synced_on: '2026-12-01'
+talks:
+- title: Shikigamiya
+  date: '2026-06-05'
+  event: Railshöck Meetup June 2026
+  url: https://www.rubyevents.org/talks/shikigamiya
+- title: 'Lightning Talk: OnlyLogs'
+  date: '2026-05-08'
+  event: Rubycon 2026
+  url: https://www.rubyevents.org/talks/lightning-talk-onlylogs
+  video_url: https://www.youtube.com/watch?v=aMaDNl8GQB0
+- title: onlylogs
+  date: '2025-12-17'
+  event: Railshöck Meetup December 2025
+  url: https://www.rubyevents.org/talks/onlylogs
+  video_url: https://www.youtube.com/watch?v=9vRLVXNBt7I
+  slides_url: https://drive.google.com/file/d/1XS3wr6MrwDMR7BGVm-FTWH32qTfvOTgv/view
+- title: Pragmatic Rails – rails_api_logger
+  date: '2024-08-21'
+  event: Railshöck Meetup August 2024
+  url: https://www.rubyevents.org/talks/pragmatic-rails-rails_api_logger
+  slides_url: https://drive.google.com/file/d/12A7f_U0f7TDKiY3M_jzvQX0a9oZlOVpj/view
+- title: Pragmatic Rails again - validation_errors
+  date: '2024-08-21'
+  event: Railshöck Meetup August 2024
+  url: https://www.rubyevents.org/talks/pragmatic-rails-again-validation_errors
+  slides_url: https://drive.google.com/file/d/1kfp8v4gbn7xSyw0X53dA9fpvYS8ujn-x/view
+- title: Dato::Rails - less Head, less Pain
+  date: '2022-08-24'
+  event: Railshöck Meetup August 2022
+  url: https://www.rubyevents.org/talks/dato-rails-less-head-less-pain
+- title: How to NOT Search
+  date: '2020-10-07'
+  event: Railshöck Meetup October 2020
+  url: https://www.rubyevents.org/talks/how-to-not-search
+  slides_url: https://drive.google.com/file/d/1Ub-rsPrbvVtgLHnvJLSOP80my4mGaA0Q/view
+- title: Can x3
+  date: '2019-04-17'
+  event: Railshöck Meetup April 2019
+  url: https://www.rubyevents.org/talks/can-x3
+  slides_url: https://docs.google.com/presentation/d/1info2uufN4rjujFjGiLfx8NwfYgBeBlXXGdvg16yTD4/edit
+- title: Hot Module Reloading
+  date: '2018-06-20'
+  event: Railshöck Meetup June 2018
+  url: https://www.rubyevents.org/talks/hot-module-reloading
+  video_url: https://www.youtube.com/watch?v=P5-SJnEf5TU
+- title: Goodbye Sprockets - Welcome Webpacker
+  date: '2018-01-31'
+  event: Railshöck Meetup January 2018
+  url: https://www.rubyevents.org/talks/goodbye-sprockets-welcome-webpacker
+  video_url: https://www.youtube.com/watch?v=I_GGYIWbmg0
+  slides_url: https://docs.google.com/presentation/d/1lnhiMF4JT9nPU3XGGSVfL_4jQKhoumd9YpYYNedFp04/edit

@@ -52,6 +52,7 @@ show_excerpts: true
 #
 exclude:
   - .idea
+  - bin
 #   - .sass-cache/
 #   - .jekyll-cache/
 #   - gemfiles/

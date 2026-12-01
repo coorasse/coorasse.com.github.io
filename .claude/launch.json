@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "jekyll",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "mise exec ruby@$(cat .ruby-version) -- bundle exec jekyll serve --drafts --livereload --port 4000"
+      ],
+      "port": 4000
+    }
+  ]
+}

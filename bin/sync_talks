@@ -1,0 +1,51 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Syncs _data/talks.yml with my talks listed on RubyEvents.
+# Usage: bin/sync_talks
+
+require "date"
+require "json"
+require "net/http"
+require "yaml"
+
+BASE_URL = "https://www.rubyevents.org"
+PROFILE = "coorasse"
+TARGET = File.expand_path("../_data/talks.yml", __dir__)
+UNWATCHABLE_PROVIDERS = %w[not_recorded not_published scheduled].freeze
+
+def fetch(path)
+  uri = URI.join(BASE_URL, path)
+  5.times do
+    response = Net::HTTP.get_response(uri)
+    return response.body.force_encoding(Encoding::UTF_8) if response.is_a?(Net::HTTPSuccess)
+    raise "#{uri} answered #{response.code}" unless response.is_a?(Net::HTTPRedirection)
+
+    uri = URI.join(uri, response["location"])
+  end
+  raise "Too many redirects for #{path}"
+end
+
+def talk_slugs
+  fetch("/profiles/#{PROFILE}").scan(%r{href="/talks/([^"?/]+)}).flatten.uniq
+end
+
+def talk(slug)
+  data = JSON.parse(fetch("/talks/#{slug}.json")).fetch("talk")
+  watchable = !UNWATCHABLE_PROVIDERS.include?(data["video_provider"]) && !data["video_url"].to_s.empty?
+  {
+    "title" => data.fetch("title"),
+    "date" => data.fetch("date"),
+    "event" => data.dig("event", "name"),
+    "url" => "#{BASE_URL}/talks/#{slug}",
+    "video_url" => (data["video_url"] if watchable),
+    "slides_url" => data["slides_url"]
+  }.reject { |_, value| value.to_s.empty? }
+end
+
+slugs = talk_slugs
+abort "No talks found on the profile page. Did RubyEvents change its markup?" if slugs.empty?
+
+talks = slugs.map { |slug| talk(slug) }.sort_by { |talk| talk["date"] }.reverse
+File.write(TARGET, { "synced_on" => Date.today.iso8601, "talks" => talks }.to_yaml)
+puts "Wrote #{talks.size} talks to #{TARGET}"
