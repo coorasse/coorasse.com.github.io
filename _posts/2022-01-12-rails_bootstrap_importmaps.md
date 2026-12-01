@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Ruby On Rails: Bootstrap 5 and importmaps without nodejs"
+project: bootstrap_as_a_service
 date: 2022-01-12
 categories: rails
 excerpt: "How can you integrate Bootstrap in a Rails application without NodeJS"

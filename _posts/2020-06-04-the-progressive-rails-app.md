@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Progressive Rails App"
+project: agreeder
 date: 2020-06-04
 categories: rails
 excerpt: "A step by step tutorial to create a Progressive Web App with Ruby on Rails and Webpacker"

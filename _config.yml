@@ -30,6 +30,12 @@ linkedin_username:  coorasse
 
 permalink: /blog/:title/
 
+header_pages:
+  - about.md
+  - projects.md
+  - renuo.md
+  - talks.md
+
 # Build settings
 remote_theme: https://github.com/coorasse/jekyll-simplecss
 plugins:
